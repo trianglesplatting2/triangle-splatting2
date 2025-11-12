@@ -148,6 +148,35 @@ The --ratio_threshold parameter controls how confidently triangles are considere
 5. Saves the extracted triangles as PLY file.
 
 
+## Frequent Asked Questions
+
+* How does triangle-splatting2 differ from the original triangle splatting?
+  * Triangle Splatting+ differs from the original Triangle Splatting by enforcing opaque triangles with shared vertices, producing mesh‑friendly output compatible with standard graphics engines, whereas the original treated triangles more like disconnected splats optimized for novel‑view synthesis.
+* What are the inputs and the expected folder structure?
+  * Triangle splatting expect the following dataset structure in the source path location:
+
+```
+<location>
+|---images
+|   |---<image 0>
+|   |---<image 1>
+|   |---...
+|---sparse
+    |---0
+        |---cameras.bin
+        |---images.bin
+        |---points3D.bin
+```
+
+* I open/load the PLY file but the textures look odd
+  * Triangular splatting produces opaque geometry that can be used like a regular mesh. To make the mesh to be rendered correctly, it must use only the vertex color. 
+  * [Example rendering with BabylonJS](https://playground.babylonjs.com/#I3DOZ6)
+* I want a watertight mesh
+  * If your focus is on obtaining high-quality, watertight meshes, you can use the mesh extraction technique as in 2DGS which relies on TSDG. The original triangle-splatting repository has a helper script for this called `mesh.py`
+* Is the output of triangle splatting compatible with gaussian splatting viewers?
+  * No
+
+
 ## Related Work
 
 Check out related work that led to our project:
