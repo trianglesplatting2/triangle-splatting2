@@ -365,6 +365,60 @@ def training_report(tb_writer, iteration, pixel_loss, loss, loss_fn, elapsed, te
 
         torch.cuda.empty_cache()
 
+def print_all_parameters(args, lps, ops, pps):
+    """
+    Print all parameter values before starting training.
+    Dynamically extracts all attributes from parameter objects.
+
+    Args:
+        args: Command line arguments (Namespace)
+        lps: ModelParams extracted arguments
+        ops: OptimizationParams extracted arguments
+        pps: PipelineParams extracted arguments
+    """
+    print("\n" + "="*80)
+    print("TRAINING PARAMETERS")
+    print("="*80)
+
+    # Command Line Arguments
+    print("\n" + "-"*80)
+    print("COMMAND LINE ARGUMENTS")
+    print("-"*80)
+    args_dict = vars(args)
+    for key in sorted(args_dict.keys()):
+        print(f"{key:30s}: {args_dict[key]}")
+
+    # ModelParams
+    print("\n" + "-"*80)
+    print("MODEL PARAMETERS")
+    print("-"*80)
+    lps_dict = vars(lps)
+    for key in sorted(lps_dict.keys()):
+        if not key.startswith('_') and not callable(lps_dict[key]):
+            print(f"{key:30s}: {lps_dict[key]}")
+
+    # OptimizationParams
+    print("\n" + "-"*80)
+    print("OPTIMIZATION PARAMETERS")
+    print("-"*80)
+    ops_dict = vars(ops)
+    for key in sorted(ops_dict.keys()):
+        if not key.startswith('_') and not callable(ops_dict[key]):
+            print(f"{key:30s}: {ops_dict[key]}")
+
+    # PipelineParams
+    print("\n" + "-"*80)
+    print("PIPELINE PARAMETERS")
+    print("-"*80)
+    pps_dict = vars(pps)
+    for key in sorted(pps_dict.keys()):
+        if not key.startswith('_') and not callable(pps_dict[key]):
+            print(f"{key:30s}: {pps_dict[key]}")
+
+    print("\n" + "="*80)
+    print("END OF PARAMETERS")
+    print("="*80 + "\n")
+
 if __name__ == "__main__":
     # Set up command line argument parser
     parser = ArgumentParser(description="Training script parameters")
@@ -397,6 +451,8 @@ if __name__ == "__main__":
     if args.indoor:
         ops = update_indoor(ops)
 
+    print_all_parameters(args, lps, ops, pps);
+    
     # Configure and run training
     torch.autograd.set_detect_anomaly(args.detect_anomaly)
     training(lps,
