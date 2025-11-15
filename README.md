@@ -71,6 +71,12 @@ If you want to train the model on indoor scenes, you should add the following co
 python train.py -s <path_to_scenes> -m <output_model_path> --indoor --eval
 ```
 
+## Plot the training metrics evolution over time
+Save the output of `train.py` to `train.log`. Then run the following command to generate a PNG with several plots showing the evolution of crucial metrics during the training:
+```bash
+python scripts/plot_training_metrics.py
+```
+
 ## Full evaluation on MipNeRF-360
 To run the full evaluation on MipNeRF-360, you can use the following command:
 ```bash
