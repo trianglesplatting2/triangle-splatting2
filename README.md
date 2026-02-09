@@ -50,7 +50,7 @@ cd submodules/simple-knn
 pip install .
 ```
 
-To install the Delaunay triangulation module (adapted from RadFoam), you can run the following commands:
+Now Goto root directory(triangle-splatting2). To install the Delaunay triangulation module (adapted from RadFoam), you can run the following commands:
 
 ```bash
 cmake -S . -B build -DCMAKE_INSTALL_PREFIX="$(pwd)/triangulation"
@@ -61,7 +61,7 @@ cmake --install build
 You may need to specify the location of your `pybind11` installation with the `-Dpybind11_DIR` flag if CMake cannot find it automatically.
 
 ## Training
-To train our model, you can use the following command:
+path_to_scenes = data folder produced by colmap or a similar data folder. To train our model, you can use the following command:
 ```bash
 python train.py -s <path_to_scenes> -m <output_model_path> --eval
 ```
@@ -83,7 +83,7 @@ python full_eval.py --mipnerf360 <path_to_mipnerf360> --output_path <path_to_sav
 ```
 
 ## Rendering
-To render a scene, you can use the following command:
+path_to_model = the output path we gave while training. To render a scene, you can use the following command:
 ```bash
 python render.py -m <path_to_model>
 ```
@@ -95,7 +95,7 @@ python create_video.py -m <path_to_model> -s <path_to_scenes>
 
 ## Create custom PLY files of optimized scenes
 
-To save your optimized scene after training, just run:
+output_model_path = where the .pt file is created inside the output folder. To save your optimized scene after training, just run:
 
 ```
 python create_ply.py <output_model_path>
