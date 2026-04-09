@@ -45,6 +45,7 @@ def training(
         opt, 
         pipe,
         testing_iterations,
+        saving_iterations, 
         checkpoint, 
         debug_from,
         ):
@@ -183,6 +184,10 @@ def training(
                 progress_bar.update(10)
             if iteration == opt.iterations:
                 progress_bar.close()
+            
+            if iteration in saving_iterations:
+                print(f"\n[Iteration {iteration}] Saving Triangles")
+                scene.save(iteration)
 
             # Log and save
             
@@ -403,6 +408,7 @@ if __name__ == "__main__":
              ops,
              pps,
              args.test_iterations,
+             args.save_iterations,
              args.start_checkpoint,
              args.debug_from,
              )
